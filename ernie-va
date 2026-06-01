@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ernesto Valdez — Virtual Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a2e;
+      --steel: #3a4a6b;
+      --sky: #5b8dee;
+      --mist: #eef2fb;
+      --white: #ffffff;
+      --soft: #f5f7fc;
+      --border: #dce4f5;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 6vw;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--ink);
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--steel);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sky); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 6vw 4rem;
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; right: -5vw; top: 10%;
+      width: 55vw; height: 70vh;
+      background: radial-gradient(ellipse at 70% 40%, #d6e4ff 0%, #eef2fb 50%, transparent 75%);
+      border-radius: 40% 60% 60% 40% / 50% 40% 60% 50%;
+      z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 600px; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sky);
+      border: 1px solid var(--sky);
+      border-radius: 20px;
+      padding: 0.3rem 0.9rem;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero h1 span { color: var(--sky); }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--steel);
+      max-width: 480px;
+      margin-bottom: 2.2rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.8rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--sky);
+      color: var(--white);
+      border: 2px solid var(--sky);
+    }
+    .btn-primary:hover { background: #3a70d4; border-color: #3a70d4; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--sky); color: var(--sky); transform: translateY(-1px); }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 5rem 6vw; }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--steel);
+      max-width: 520px;
+      margin-bottom: 3rem;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--soft); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-text p { color: var(--steel); margin-bottom: 1rem; }
+    .stat-row { display: flex; gap: 2.5rem; margin-top: 2rem; }
+    .stat { text-align: left; }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: var(--sky);
+      font-weight: 700;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--steel); letter-spacing: 0.04em; }
+    .about-skills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .skill-chip {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.82rem;
+      color: var(--steel);
+      font-weight: 500;
+    }
+
+    /* ─── PROJECTS ─── */
+    #projects { background: var(--white); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.25s;
+      background: var(--white);
+    }
+    .card:hover {
+      border-color: var(--sky);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(91,141,238,0.12);
+    }
+    .card-icon {
+      width: 44px; height: 44px;
+      background: var(--mist);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 1.3rem;
+    }
+    .card h3 {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+      color: var(--ink);
+    }
+    .card p { font-size: 0.88rem; color: var(--steel); }
+
+    /* ─── TOOLS ─── */
+    #tools { background: var(--soft); }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+    .tool-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--steel);
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .tool-item:hover { border-color: var(--sky); color: var(--sky); }
+    .tool-icon { font-size: 1.4rem; display: block; margin-bottom: 0.4rem; }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: var(--ink);
+      text-align: center;
+    }
+    #contact .section-label { color: #7aa4f5; }
+    #contact .section-title { color: var(--white); }
+    #contact .section-sub { color: #8fa5c8; margin: 0 auto 2.5rem; }
+    .contact-links {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.7rem 1.6rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      transition: all 0.2s;
+    }
+    .contact-link:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.5); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.78rem;
+      color: #5a6f92;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .stat-row { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Ernesto Valdez</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#tools">Tools</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">Available for Work · Philippines</span>
+      <h1>Virtual Assistant<br /><span>& Admin Specialist</span></h1>
+      <p>5+ years helping businesses run smoother — from TikTok Shop coordination and scheduling to research, task tracking, and workflow management.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">Organized, reliable,<br />and detail-oriented.</h2>
+        <p>I'm Ernie — a Virtual Assistant based in the Philippines with over 5 years of experience supporting businesses across administrative operations, e-commerce coordination, and digital task management.</p>
+        <p>I bring structured thinking and proactive communication to every project, ensuring nothing falls through the cracks — whether it's managing inboxes, coordinating content workflows, or tracking deliverables across teams.</p>
+        <div class="stat-row">
+          <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years Experience</div></div>
+          <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Remote-Ready</div></div>
+          <div class="stat"><div class="stat-num">PH</div><div class="stat-label">Based · GMT+8</div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="section-label" style="margin-bottom:1rem;">Core Skills</div>
+        <div class="about-skills">
+          <span class="skill-chip">Administrative Support</span>
+          <span class="skill-chip">TikTok Shop Coordination</span>
+          <span class="skill-chip">Calendar & Scheduling</span>
+          <span class="skill-chip">Email Management</span>
+          <span class="skill-chip">Task Tracking</span>
+          <span class="skill-chip">Research</span>
+          <span class="skill-chip">Workflow Management</span>
+          <span class="skill-chip">Product Research</span>
+          <span class="skill-chip">Data Entry</span>
+          <span class="skill-chip">Google Workspace</span>
+          <span class="skill-chip">Slack</span>
+          <span class="skill-chip">SOPs & Documentation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">Selected Work</div>
+    <h2 class="section-title">Key Projects</h2>
+    <p class="section-sub">A snapshot of the types of work I've delivered for clients across industries.</p>
+    <div class="projects-grid">
+      <div class="card reveal">
+        <div class="card-icon">🔍</div>
+        <h3>Product Research Support</h3>
+        <p>Conducted in-depth product and competitor research for e-commerce clients, compiling findings into structured reports to support buying and listing decisions.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">📅</div>
+        <h3>Administrative & Scheduling Support</h3>
+        <p>Managed executive calendars, coordinated meetings across time zones, handled inbox triage, and maintained organized filing systems for busy founders.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">📊</div>
+        <h3>Workflow & Tracking Management</h3>
+        <p>Built and maintained task trackers, project dashboards, and SOPs to keep distributed teams aligned and deliverables on schedule.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🛒</div>
+        <h3>TikTok Shop Coordination</h3>
+        <p>Coordinated product listings, creator outreach, and order tracking workflows for TikTok Shop stores, ensuring smooth day-to-day operations.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">✉️</div>
+        <h3>Inbox & Communications Management</h3>
+        <p>Organized and labeled Gmail inboxes, drafted client responses, and maintained clean communication records for multiple accounts simultaneously.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🎯</div>
+        <h3>Lead Generation Support</h3>
+        <p>Assisted with prospecting, list building, and data enrichment to support sales and outreach pipelines for growing businesses.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools">
+    <div class="section-label">Tech Stack</div>
+    <h2 class="section-title">Tools I Work With</h2>
+    <p class="section-sub">Comfortable with the platforms modern teams use every day.</p>
+    <div class="tools-grid">
+      <div class="tool-item reveal"><span class="tool-icon">📧</span>Gmail & Google Workspace</div>
+      <div class="tool-item reveal"><span class="tool-icon">💬</span>Slack</div>
+      <div class="tool-item reveal"><span class="tool-icon">📋</span>Trello / Notion</div>
+      <div class="tool-item reveal"><span class="tool-icon">🤖</span>ChatGPT / AI Tools</div>
+      <div class="tool-item reveal"><span class="tool-icon">📊</span>Google Sheets</div>
+      <div class="tool-item reveal"><span class="tool-icon">🛒</span>TikTok Shop</div>
+      <div class="tool-item reveal"><span class="tool-icon">🗓️</span>Google Calendar</div>
+      <div class="tool-item reveal"><span class="tool-icon">🌐</span>OnlineJobs.ph</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">Let's Connect</div>
+    <h2 class="section-title">Open to New Opportunities</h2>
+    <p class="section-sub">Looking for a reliable, proactive VA? I'd love to hear about your project or role.</p>
+    <div class="contact-links">
+      <a href="mailto:your@email.com" class="contact-link">✉️ Email Me</a>
+      <a href="https://www.onlinejobs.ph" target="_blank" class="contact-link">🌐 OnlineJobs.ph</a>
+      <a href="https://linkedin.com" target="_blank" class="contact-link">💼 LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Ernesto Valdez · Virtual Assistant · Philippines
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
